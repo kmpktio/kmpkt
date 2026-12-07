@@ -17,7 +17,7 @@ ktlint-plugin = "14.2.0"
 pitest-plugin = "1.19.0"
 arcmutate-kotlin = "1.5.2"
 arcmutate-git = "2.4.1"
-ksp = "2.3.14"
+ksp = "2.3.15"
 kotlinpoet = "2.4.0"
 kctfork = "0.15.0"
 
