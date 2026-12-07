@@ -55,7 +55,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "com.google.devtools.ksp") {
-                useModule("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.14")
+                useModule("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.15")
             }
         }
     }
