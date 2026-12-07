@@ -19,7 +19,7 @@ arcmutate-kotlin = "1.5.2"
 arcmutate-git = "2.4.1"
 ksp = "2.3.14"
 kotlinpoet = "2.4.0"
-kctfork = "0.15.0"
+kctfork = "0.16.0"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
