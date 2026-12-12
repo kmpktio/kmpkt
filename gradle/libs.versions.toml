@@ -14,6 +14,7 @@ slf4j = "2.0.20"
 kotest = "6.2.6"
 konsist = "0.18.1"
 ktlint-plugin = "14.2.0"
+vanniktech-publish = "0.37.0"
 pitest-plugin = "1.19.0"
 arcmutate-kotlin = "1.5.2"
 arcmutate-git = "2.4.1"
@@ -53,5 +54,6 @@ kctfork-ksp = { module = "dev.zacsweers.kctfork:ksp", version.ref = "kctfork" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }
+vanniktech-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktech-publish" }
 pitest = { id = "info.solidsoft.pitest", version.ref = "pitest-plugin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

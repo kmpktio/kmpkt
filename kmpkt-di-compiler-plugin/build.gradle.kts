@@ -1,7 +1,7 @@
 plugins {
     `kotlin-dsl`
     `java-gradle-plugin`
-    `maven-publish`
+    alias(libs.plugins.vanniktech.publish)
     alias(libs.plugins.ktlint)
 }
 
@@ -63,6 +63,39 @@ tasks.test {
 ktlint {
     filter {
         exclude { it.file.path.contains("generated-sources") }
+    }
+}
+
+mavenPublishing {
+    publishToMavenCentral(automaticRelease = true)
+    if (
+        providers.gradleProperty("signingInMemoryKey").isPresent ||
+        !System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey").isNullOrBlank()
+    ) {
+        signAllPublications()
+    }
+    pom {
+        name.set("kmpkt-di-compiler-plugin")
+        description.set("Gradle plugin configuring the KSP-based compile-time DI source set and code generation for kmpkt-di.")
+        url.set("https://github.com/kmpktio/kmpkt")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+            }
+        }
+        developers {
+            developer {
+                id.set("michaelpetri")
+                name.set("Michael Petri")
+                email.set("michelpetri@gmail.com")
+            }
+        }
+        scm {
+            url.set("https://github.com/kmpktio/kmpkt")
+            connection.set("scm:git:https://github.com/kmpktio/kmpkt.git")
+            developerConnection.set("scm:git:ssh://git@github.com/kmpktio/kmpkt.git")
+        }
     }
 }
 
