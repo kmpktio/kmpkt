@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.ktlint) apply false
+    alias(libs.plugins.vanniktech.publish) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.pitest) apply false
 }
@@ -23,7 +24,39 @@ subprojects
                 }
             }
         }
-        module.pluginManager.apply("maven-publish")
+        module.pluginManager.apply("com.vanniktech.maven.publish")
+        module.extensions.configure<com.vanniktech.maven.publish.MavenPublishBaseExtension> {
+            publishToMavenCentral(automaticRelease = true)
+            if (
+                module.providers.gradleProperty("signingInMemoryKey").isPresent ||
+                !System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey").isNullOrBlank()
+            ) {
+                signAllPublications()
+            }
+            pom {
+                name.set(module.name)
+                description.set("KmpKt modular Kotlin framework (${module.name}).")
+                url.set("https://github.com/kmpktio/kmpkt")
+                licenses {
+                    license {
+                        name.set("MIT License")
+                        url.set("https://opensource.org/licenses/MIT")
+                    }
+                }
+                developers {
+                    developer {
+                        id.set("michaelpetri")
+                        name.set("Michael Petri")
+                        email.set("michelpetri@gmail.com")
+                    }
+                }
+                scm {
+                    url.set("https://github.com/kmpktio/kmpkt")
+                    connection.set("scm:git:https://github.com/kmpktio/kmpkt.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/kmpktio/kmpkt.git")
+                }
+            }
+        }
         module.afterEvaluate {
             val javaComponent = module.components["java"] as? AdhocComponentWithVariants
             listOf("testFixturesApiElements", "testFixturesRuntimeElements").forEach { name ->
@@ -37,19 +70,6 @@ subprojects
                 }
             }
             val publishing = module.extensions.getByType(PublishingExtension::class.java)
-            publishing.publications.create("maven", MavenPublication::class.java) {
-                from(module.components["java"])
-                pom {
-                    name.set(module.name)
-                    url.set("https://github.com/kmpktio/kmpkt")
-                    licenses {
-                        license {
-                            name.set("MIT License")
-                            url.set("https://opensource.org/licenses/MIT")
-                        }
-                    }
-                }
-            }
             publishing.repositories {
                 maven {
                     name = "GitHubPackages"
@@ -92,4 +112,11 @@ tasks.register("publishToMavenLocal") {
     description = "Publishes all kmpkt modules and the DI Gradle plugin to Maven Local."
     dependsOn(subprojects.filter { it.name.startsWith("kmpkt-") }.map { "${it.path}:publishToMavenLocal" })
     dependsOn(gradle.includedBuild("kmpkt-di-compiler-plugin").task(":publishToMavenLocal"))
+}
+
+tasks.register("publishToMavenCentral") {
+    group = "publishing"
+    description = "Publishes all kmpkt modules and the DI Gradle plugin to Maven Central."
+    dependsOn(subprojects.filter { it.name.startsWith("kmpkt-") }.map { "${it.path}:publishToMavenCentral" })
+    dependsOn(gradle.includedBuild("kmpkt-di-compiler-plugin").task(":publishToMavenCentral"))
 }
