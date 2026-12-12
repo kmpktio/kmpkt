@@ -18,8 +18,7 @@ Even though the name suggests Kotlin Multiplatform, KmpKt currently targets **JV
 
 ## Gradle Setup
 
-`kmpkt` is currently published to GitHub Packages. Add the repository to
-`settings.gradle.kts` and apply `io.kmpkt.di` in `build.gradle.kts`:
+`kmpkt` is published to **Maven Central**. Add `mavenCentral()` to `settings.gradle.kts` and apply `io.kmpkt.di` in `build.gradle.kts`:
 
 ```kotlin
 // settings.gradle.kts
@@ -27,30 +26,12 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
-        maven {
-            url = uri("https://maven.pkg.github.com/kmpktio/kmpkt")
-            credentials {
-                username = providers.gradleProperty("gpr.user")
-                    .orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
-                password = providers.gradleProperty("gpr.key")
-                    .orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
-            }
-        }
     }
 }
 
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        maven {
-            url = uri("https://maven.pkg.github.com/kmpktio/kmpkt")
-            credentials {
-                username = providers.gradleProperty("gpr.user")
-                    .orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
-                password = providers.gradleProperty("gpr.key")
-                    .orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
-            }
-        }
     }
 }
 ```

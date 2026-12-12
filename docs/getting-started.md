@@ -6,39 +6,20 @@ This guide shows how to add KmpKt to a Kotlin/JVM Gradle project.
 
 ## 1. Configure Repositories
 
-KmpKt is published to GitHub Packages. In `settings.gradle.kts`, add the GitHub Packages
-repository to both `pluginManagement` and `dependencyResolutionManagement` (using `gpr.user`
-and `gpr.key` in `~/.gradle/gradle.properties`, or `GITHUB_ACTOR` / `GITHUB_TOKEN`):
+KmpKt is published to **Maven Central**. In `settings.gradle.kts`, enable `mavenCentral()` in both
+`pluginManagement` and `dependencyResolutionManagement`:
 
 ```kotlin
 pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
-        maven {
-            url = uri("https://maven.pkg.github.com/kmpktio/kmpkt")
-            credentials {
-                username = providers.gradleProperty("gpr.user")
-                    .orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
-                password = providers.gradleProperty("gpr.key")
-                    .orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
-            }
-        }
     }
 }
 
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        maven {
-            url = uri("https://maven.pkg.github.com/kmpktio/kmpkt")
-            credentials {
-                username = providers.gradleProperty("gpr.user")
-                    .orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
-                password = providers.gradleProperty("gpr.key")
-                    .orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
-            }
-        }
     }
 }
 ```
